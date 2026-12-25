@@ -114,6 +114,26 @@ cargo install --git https://github.com/dat267/vigil
 >
 > **Linux via SSH:** `systemd-inhibit` requires an active local seat session. Run with `sudo` if denied.
 
+## Start at logon (Windows)
+
+The PowerShell installer puts `vigil.exe` in `%USERPROFILE%\bin`; adjust the
+path below if you installed another way. To launch vigil when you sign in,
+open the Startup folder (`Win+R`, then `shell:startup`).
+
+For a visible console with the status line and Ctrl+C, add a shortcut there to
+`%USERPROFILE%\bin\vigil.exe`. Set the shortcut's Run option to Minimized if
+you want it out of the way.
+
+For a hidden background run, save this as `vigil.vbs` in the Startup folder:
+
+```vbscript
+CreateObject("WScript.Shell").Run """%USERPROFILE%\bin\vigil.exe""", 0, False
+```
+
+End `vigil.exe` in Task Manager to stop a hidden run. Startup items run only
+after sign-in; use a Task Scheduler "At startup" task if the machine must stay
+awake before login.
+
 ## Usage
 
 ```
